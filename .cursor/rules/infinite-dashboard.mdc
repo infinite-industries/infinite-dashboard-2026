@@ -1,0 +1,51 @@
+---
+description: Project structure, data conventions, and coding patterns for the Infinite Dashboard
+alwaysApply: true
+---
+
+# Infinite Dashboard — Project Rules
+
+## Stack
+- Vite 8 + React 19 + TypeScript 6
+- Chart.js 4 with `react-chartjs-2`
+
+## Folder structure
+
+```
+src/
+  assets/          # Static data (JSON dump)
+  components/      # React components (*.tsx)
+  utils/           # Pure data utilities (*.ts)
+  App.tsx          # Root: loads data, computes module-level constants, renders layout
+  App.css          # Global + shared component styles
+  index.css        # Base reset / body styles
+```
+
+## Data layer
+
+The raw data is a flat join of events, date_time_venue, and venue tables.
+
+- `src/utils/event-row.ts` — `EventRow` interface, mirrors the raw JSON row shape
+- `src/utils/rollup.ts` — `rollUp(rows: EventRow[]): Event[]` groups flat rows into structured `Event` objects with nested `dateTimes[]` and `venue`
+  - Each `Event` has a `dateTimes` array sorted ascending by `start_time`
+  - City normalization lives in `normalizeCity()` inside `rollup.ts` — add venue-specific overrides there
+- `src/utils/getCities.ts` — `getCities(events: Event[])` extracts unique sorted cities from all venues across all dateTimes
+
+**Never import raw JSON outside `App.tsx`.** Module-level constants `events` and `cities` are computed once in `App.tsx` and passed down as props.
+
+## City normalization rules (in `normalizeCity`)
+- `mode === 'online'` → `'online'`
+- Empty venue name → `'unknown'`
+- Venue name `'Downtown Salt Lick'` → `'Bath County'`
+
+## Component conventions
+- Components live in `src/components/`
+- Each chart/panel component receives `events: Event[]` and any derived lists (e.g. `cities`) as props — no direct data imports inside components
+- Chart.js modules are registered inside the component file that uses them
+- Use `useMemo` for any derived chart data that depends on filter state
+
+## City filtering pattern
+When filtering events by city, an event matches if **any** of its `dateTimes` has a venue in the selected city:
+```ts
+event.dateTimes.some(dt => dt.venue.city === city)
+```

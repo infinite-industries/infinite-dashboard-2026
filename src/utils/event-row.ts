@@ -1,4 +1,3 @@
-
 export interface EventRow {
   id: string
   title: string

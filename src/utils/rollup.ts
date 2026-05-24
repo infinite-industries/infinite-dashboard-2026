@@ -1,4 +1,4 @@
-import type { EventRow } from './types'
+import type { EventRow } from './event-row'
 
 export interface Venue {
   id: string

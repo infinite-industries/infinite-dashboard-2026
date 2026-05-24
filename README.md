@@ -1,11 +1,16 @@
-# React + TypeScript + Vite
+# Infinite Dashboard 2026
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+An MVP dashboard to show to possible partners
 
-Currently, two official plugins are available:
+## Dependencies
+* node 24.x.x or greater
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Running
+
+```shell
+npm install
+npm run dev
+```
 
 ## React Compiler
 
