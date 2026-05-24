@@ -1,0 +1,12 @@
+---
+description: Run prettier after making any changes to src files
+alwaysApply: true
+---
+
+# Prettier
+
+After making any edits to files under `src/`, run:
+
+```bash
+npm run format
+```
