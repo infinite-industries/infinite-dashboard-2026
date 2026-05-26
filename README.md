@@ -76,3 +76,13 @@ export default defineConfig([
   },
 ])
 ```
+
+## Data Ingestion
+
+```sql
+SELECT *  FROM datetime_venue
+                             LEFT OUTER JOIN venues ON datetime_venue.venue_id = venues.id
+                              LEFT JOIN events ON event_id = events.id;
+```
+
+Replace all instances of organizer_contact

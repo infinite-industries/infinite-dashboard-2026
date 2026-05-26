@@ -60,3 +60,22 @@
   color: #666;
   padding-bottom: 0.35rem;
 }
+
+.slider-controls {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+}
+
+.slider-controls input[type='range'] {
+  width: 100%;
+  cursor: pointer;
+}
+
+.slider-label {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.85rem;
+  color: #444;
+}

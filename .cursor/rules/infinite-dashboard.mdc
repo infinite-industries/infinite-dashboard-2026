@@ -44,6 +44,32 @@ The raw data is a flat join of events, date_time_venue, and venue tables.
 - Chart.js modules are registered inside the component file that uses them
 - Use `useMemo` for any derived chart data that depends on filter state
 
+## Component layout order
+
+Keep the JSX `return` as close to the top of the component body as possible. Extract non-trivial logic into named helper functions and place them **after** the `return`, at the bottom of the component scope. This makes the rendered output immediately visible when opening a file.
+
+Preferred order inside a component function:
+
+1. `useState` / `useMemo` / `useEffect` calls — each `useMemo` delegates to a named helper
+2. Simple derived constants (one-liners)
+3. `return (…)`
+4. Helper functions (`function computeX(…) { … }`, `function formatY(…) { … }`, etc.)
+
+Example:
+```tsx
+export function MyComponent({ events }: Props) {
+  const { minDate, sliderMax } = useMemo(() => computeRange(events), [events])
+  const venueCounts = useMemo(() => computeVenueCounts(events, start, end), [events, start, end])
+
+  return (
+    <div>…</div>
+  )
+
+  function computeRange(events: Event[]) { … }
+  function computeVenueCounts(events: Event[], start: Date, end: Date) { … }
+}
+```
+
 ## City filtering pattern
 When filtering events by city, an event matches if **any** of its `dateTimes` has a venue in the selected city:
 ```ts

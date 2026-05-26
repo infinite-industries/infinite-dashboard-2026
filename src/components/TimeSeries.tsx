@@ -32,7 +32,41 @@ export function TimeSeries({ events, cities }: Props) {
   const [endDate, setEndDate] = useState(toDateString(today))
   const [city, setCity] = useState('')
 
-  const chartData = useMemo(() => {
+  const chartData = useMemo(
+    () => computeChartData(events, startDate, endDate, city),
+    [events, startDate, endDate, city]
+  )
+
+  return (
+    <>
+      <div className="controls">
+        <label>
+          From
+          <input type="date" value={startDate} onChange={(e) => setStartDate(e.target.value)} />
+        </label>
+        <label>
+          To
+          <input type="date" value={endDate} onChange={(e) => setEndDate(e.target.value)} />
+        </label>
+        <label>
+          City
+          <select value={city} onChange={(e) => setCity(e.target.value)}>
+            <option value="">All cities</option>
+            {cities.map((c) => (
+              <option key={c} value={c}>
+                {c}
+              </option>
+            ))}
+          </select>
+        </label>
+      </div>
+      <div className="chart-container">
+        <Line options={lineOptions()} data={chartData} />
+      </div>
+    </>
+  )
+
+  function computeChartData(events: Event[], startDate: string, endDate: string, city: string) {
     const start = new Date(startDate)
     const end = new Date(endDate)
     end.setHours(23, 59, 59, 999)
@@ -63,48 +97,21 @@ export function TimeSeries({ events, cities }: Props) {
         },
       ],
     }
-  }, [events, startDate, endDate, city])
-
-  const options = {
-    responsive: true,
-    plugins: {
-      legend: { position: 'top' as const },
-      title: { display: true, text: 'Events by Start Date' },
-    },
-    scales: {
-      y: {
-        beginAtZero: true,
-        ticks: { stepSize: 1 },
-      },
-    },
   }
 
-  return (
-    <>
-      <div className="controls">
-        <label>
-          From
-          <input type="date" value={startDate} onChange={(e) => setStartDate(e.target.value)} />
-        </label>
-        <label>
-          To
-          <input type="date" value={endDate} onChange={(e) => setEndDate(e.target.value)} />
-        </label>
-        <label>
-          City
-          <select value={city} onChange={(e) => setCity(e.target.value)}>
-            <option value="">All cities</option>
-            {cities.map((c) => (
-              <option key={c} value={c}>
-                {c}
-              </option>
-            ))}
-          </select>
-        </label>
-      </div>
-      <div className="chart-container">
-        <Line options={options} data={chartData} />
-      </div>
-    </>
-  )
+  function lineOptions() {
+    return {
+      responsive: true,
+      plugins: {
+        legend: { position: 'top' as const },
+        title: { display: true, text: 'Events by Start Date' },
+      },
+      scales: {
+        y: {
+          beginAtZero: true,
+          ticks: { stepSize: 1 },
+        },
+      },
+    }
+  }
 }

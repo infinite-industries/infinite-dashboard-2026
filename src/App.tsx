@@ -4,6 +4,7 @@ import { rollUp } from './utils/rollup'
 import { getCities } from './utils/getCities'
 import { TimeSeries } from './components/TimeSeries'
 import { VenueMap } from './components/VenueMap'
+import { VenueMapSlider } from './components/VenueMapSlider'
 import './App.css'
 
 const events = rollUp(rawData as EventRow[])
@@ -20,6 +21,10 @@ function App() {
       <section>
         <h2>Venues by event count</h2>
         <VenueMap events={events} />
+      </section>
+      <section>
+        <h2>Venues by event count (sliding window)</h2>
+        <VenueMapSlider events={events} />
       </section>
     </div>
   )
